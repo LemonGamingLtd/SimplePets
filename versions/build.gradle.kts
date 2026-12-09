@@ -4,7 +4,7 @@ plugins {
     id("org.bsdevelopment.java-conventions")
     alias(libs.plugins.spigotweight)
 }
-var latestMinecraft = "26.3"
+var latestMinecraft = "26.4"
 
 dependencies {
     compileOnly(project(":api"))
@@ -22,5 +22,6 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
+    disableAutoTargetJvm()
 }
 

@@ -37,6 +37,8 @@ public class LocationChangeListener implements Listener {
     @EventHandler
     public void onWorldChange(PlayerChangedWorldEvent event) {
         if (!ConfigOption.REMOVE_PET_ON_WORLD_CHANGE.get()) return;
+        if (event.getCause() == PlayerTeleportEvent.TeleportCause.UNKNOWN) return;
+        if (event.getCause() == PlayerTeleportEvent.TeleportCause.DISMOUNT) return;
 
         Player player = event.getPlayer();
         SimplePets.getUserManager().getPetUser(player).ifPresent(user -> {

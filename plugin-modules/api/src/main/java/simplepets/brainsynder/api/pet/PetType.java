@@ -119,6 +119,10 @@ public enum PetType {
     FROG(IEntityFrogPet.class, "23ce6f9998ed2da757d1e6372f04efa20e57dfc17c3a06478657bbdf51c2f2a2",
         PetDataRegistry.Frog.VARIANT, PetDataRegistry.Frog.CROAKING, PetDataRegistry.Frog.TONGUE),
 
+    @PetCustomization(ambient = "ENTITY_FROSTBITE_AMBIENT", weight = PetWeight.SLIGHTLY_HEAVY)
+    FROSTBITE(IEntityFrostbitePet.class, "1adafe4302217749a85c29755804daa62c081f2ec73b2923ffe9cd16a8781240",
+        PetDataRegistry.BABY, PetDataRegistry.ARMS, PetDataRegistry.SHAKE),
+
     @LargePet
     @PetCustomization(ambient = "ENTITY_GHAST_AMBIENT", weight = PetWeight.HEAVY)
     GHAST(IEntityGhastPet.class, "7a8b714d32d7f6cf8b37e221b758b9c599ff76667c7cd45bbc49c5ef19858646", PetDataRegistry.Ghast.SCREAM),
@@ -343,7 +347,8 @@ public enum PetType {
     private final List<PetData> petData = Lists.newArrayList();
 
     PetType(ItemBuilder builder) {
-        this(null, builder);
+        this.entityClass = null;
+        this.builder = builder.withName(Colorize.translateBungeeHex("&#c8f792" + WordUtils.capitalize(name().toLowerCase().replace("_", " "))));
     }
 
     PetType(Class<? extends IEntityPet> entityClass, Material material) {
@@ -370,7 +375,7 @@ public enum PetType {
         LinkedList<PetData<?>> list = Lists.newLinkedList();
         list.addFirst(PetDataRegistry.SILENT);
         if (entityClass != IEntityWardenPet.class) list.addFirst(PetDataRegistry.BURNING);
-        if (entityClass != IEntityStriderPet.class) list.addFirst(PetDataRegistry.FROZEN);
+        if ((entityClass != IEntityStriderPet.class) && (!IEntityZombiePet.class.isAssignableFrom(entityClass))) list.addFirst(PetDataRegistry.FROZEN);
         list.addFirst(PetDataRegistry.VISIBLE);
         if ((!IEntityArmorStandPet.class.isInstance(entityClass)) && (!IEntityShulkerPet.class.isInstance(entityClass)))
             list.addFirst(PetDataRegistry.HALF_SCALE);
