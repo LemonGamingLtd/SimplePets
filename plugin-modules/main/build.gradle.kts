@@ -10,6 +10,7 @@ description = "main"
 
 dependencies {
     compileOnly(libs.spigotapi)
+    compileOnly(libs.paperapi) // Paper-only listeners, registered only when present
     compileOnly(project(":api"))
 
     compileOnly(libs.protocollib)

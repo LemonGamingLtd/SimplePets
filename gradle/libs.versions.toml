@@ -22,6 +22,7 @@ spigotweight-version = "1.0.9-SNAPSHOT"
 
 [libraries]
 spigotapi = { module = "org.spigotmc:spigot-api", version.ref = "latestspigot" }
+paperapi = { module = "io.papermc.paper:paper-api", version.ref = "latestspigot" }
 
 bstats = { module = "org.bstats:bstats-bukkit", version.ref = "bstats-version" }
 updatechecker = { module = "com.jeff_media:SpigotUpdateChecker", version.ref = "updatechecker-version" }

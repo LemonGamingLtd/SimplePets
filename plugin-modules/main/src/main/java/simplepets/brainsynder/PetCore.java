@@ -413,6 +413,8 @@ public class PetCore extends JavaPlugin implements IPetsPlugin {
         manager.registerEvents(new AddonGUIListener(), this);
         manager.registerEvents(new ChunkUnloadListener(), this);
         manager.registerEvents(new DamageListener(), this);
+        if (hasClass("io.papermc.paper.event.player.PrePlayerAttackEntityEvent"))
+            manager.registerEvents(new simplepets.brainsynder.listeners.paper.PetAttackPassthroughListener(), this);
         manager.registerEvents(new DataGUIListener(), this);
         manager.registerEvents(new InteractListener(), this);
         manager.registerEvents(new JoinLeaveListeners(), this);
@@ -679,6 +681,15 @@ public class PetCore extends JavaPlugin implements IPetsPlugin {
 
         for (File file : files) {
             file.renameTo(new File(legacyDir, file.getName()));
+        }
+    }
+
+    private static boolean hasClass(String name) {
+        try {
+            Class.forName(name);
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
         }
     }
 }

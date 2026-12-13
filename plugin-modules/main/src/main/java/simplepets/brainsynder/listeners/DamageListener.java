@@ -6,6 +6,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityCombustEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
 import simplepets.brainsynder.PetCore;
 import simplepets.brainsynder.api.entity.IEntityPet;
 import simplepets.brainsynder.api.plugin.SimplePets;
@@ -40,6 +41,18 @@ public class DamageListener implements Listener {
                 event.setCancelled(true);
             });
         });
+    }
+
+    /**
+     * Pets can't be damaged, so a projectile hitting one was simply wasted - and a big pet acted as a shield
+     * for whoever stood inside it. Cancelling the hit lets the projectile carry on through the pet.
+     */
+    @EventHandler(ignoreCancelled = true)
+    public void onProjectileHitPet(ProjectileHitEvent event) {
+        Entity hit = event.getHitEntity();
+        if (hit == null || !SimplePets.isPetEntity(hit)) return;
+
+        event.setCancelled(true);
     }
 
     @EventHandler
