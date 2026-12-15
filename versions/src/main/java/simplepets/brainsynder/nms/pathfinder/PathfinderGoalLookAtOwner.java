@@ -68,7 +68,7 @@ public class PathfinderGoalLookAtOwner extends Goal {
     public void tick() {
         Location location = player.getEyeLocation();
 
-        this.entityPet.getLookControl().setLookAt(location.getX(), location.getY(), location.getZ());
+        VersionHelper.VERSION_TRANSLATOR.setLookAt(this.entityPet, location.getX(), location.getY(), location.getZ());
         --this.lookTime;
     }
 }

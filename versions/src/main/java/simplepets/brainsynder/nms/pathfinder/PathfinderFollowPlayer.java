@@ -85,7 +85,7 @@ public class PathfinderFollowPlayer extends Goal {
 
     @Override
     public void tick() {
-        entity.getLookControl().setLookAt(player.getX(), player.getEyeY(), player.getZ());
+        VersionHelper.VERSION_TRANSLATOR.setLookAt(entity, player.getX(), player.getEyeY(), player.getZ());
         if (entity.distanceToSqr(this.player) >= teleportDistance) {
             if (entity.distanceTo(this.player) >= 80) {
                 entity.teleportToOwner(); // Will ignore all checks and just teleport to the player
