@@ -26,6 +26,7 @@ import simplepets.brainsynder.api.inventory.CustomInventory;
 import simplepets.brainsynder.api.inventory.Item;
 import simplepets.brainsynder.api.pet.CommandReason;
 import simplepets.brainsynder.api.pet.PetData;
+import simplepets.brainsynder.api.pet.PetDataRegistry;
 import simplepets.brainsynder.api.pet.PetType;
 import simplepets.brainsynder.api.plugin.SimplePets;
 import simplepets.brainsynder.api.plugin.config.ConfigOption;
@@ -132,12 +133,21 @@ public class Utilities {
         for (PetData<?> petData : type.getPetData()) {
             String key = petData.namespace();
             if (compound.hasKey(key)) continue;
+            // A pet whose visibility can't be toggled must never start out invisible: old pet files still carry
+            // "default": false for it, and nothing in the pet menu could bring such a pet back.
+            if ((petData == PetDataRegistry.VISIBLE) && !isDataEnabled(type, key)) continue;
 
             Object value = petData.getDefault(type).orElseGet(petData::defaultValue);
             if (value != null) {
                 compound.set(key, value);
             }
         }
+    }
+
+    private static boolean isDataEnabled(PetType type, String namespace) {
+        return SimplePets.getPetConfigManager().getPetConfig(type)
+                .map(config -> config.getRawData(namespace).getBoolean("enabled", true))
+                .orElse(true);
     }
 
     public static void runPetCommands(CommandReason reason, PetUser owner, PetType type) {

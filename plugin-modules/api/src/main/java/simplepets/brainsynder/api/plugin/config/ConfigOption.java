@@ -386,6 +386,15 @@ public interface ConfigOption {
                     This is especially used if WorldGuard/PlotSquared are blocking mobs from spawning
 
                     Default: {default}""").pastPaths("PetToggles.MobSpawnBypass");
+    ConfigEntry<Boolean> PET_TOGGLES_RIDE_PLAYER_MOVE_EVENTS = REGISTRY.register("pet-toggles.ride-fires-player-move-events", true,
+            """
+                    A ridden pet is moved by the server, so the server fires no player move event for the rider
+                    Protection plugins that keep players out by watching player movement (PlotSquared denied plots,
+                    WorldGuard entry flags, ...) then never see a player who rides a pet in
+                    When this is enabled SimplePets fires that event for the rider, and takes them off the pet
+                    and puts them back if another plugin refuses the move
+
+                    Default: {default}""");
     ConfigEntry<Boolean> PET_TOGGLES_DEV_MOBS = REGISTRY.register("pet-toggles.allow-in-development-mobs", false,
             """
                     If this is true it will allow any mobs that are currently in-development to be spawned/registered

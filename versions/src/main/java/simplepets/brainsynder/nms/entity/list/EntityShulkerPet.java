@@ -297,7 +297,7 @@ public class EntityShulkerPet extends Shulker implements IEntityShulkerPet {
     public StorageTagCompound asCompound() {
         StorageTagCompound object = pet.asCompound();
         object.setEnum("glow-color", getGlowColor());
-        if (!isPetVisible()) object.setBoolean(VISIBLE.namespace(), !isPetVisible());
+        object.setBoolean(VISIBLE.namespace(), isPetVisible());
 
         if (!additional.isEmpty()) {
             StorageTagCompound additional = new StorageTagCompound();

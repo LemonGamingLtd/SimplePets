@@ -403,7 +403,7 @@ public abstract class EntityPet extends EntityBase implements IEntityPet {
             object.setString("name", name.replace('§', '&'));
         });
         object.setBoolean(SILENT.namespace(), silent);
-        if (!isPetVisible()) object.setBoolean(VISIBLE.namespace(), !isPetVisible());
+        object.setBoolean(VISIBLE.namespace(), isPetVisible());
 
         if (!additional.isEmpty()) {
             StorageTagCompound additional = new StorageTagCompound();

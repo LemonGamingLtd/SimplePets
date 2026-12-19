@@ -425,6 +425,7 @@ public class PetCore extends JavaPlugin implements IPetsPlugin {
         manager.registerEvents(new LocationChangeListener(), this);
         //manager.registerEvents(new PortalListener(), this);
         manager.registerEvents(new DismountListener(), this);
+        manager.registerEvents(new simplepets.brainsynder.listeners.RideMoveListener(), this);
     }
 
     @Override
