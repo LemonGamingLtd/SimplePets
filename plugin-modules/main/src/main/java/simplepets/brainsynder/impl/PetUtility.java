@@ -5,6 +5,7 @@ import org.bsdevelopment.pluginutils.text.Colorize;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import simplepets.brainsynder.api.entity.IEntityPet;
 import simplepets.brainsynder.api.pet.CommandReason;
 import simplepets.brainsynder.api.pet.PetType;
@@ -61,9 +62,15 @@ public class PetUtility implements IPetUtilities {
      *     <li>{petX} - The pets X coordinate</li>
      *     <li>{petY} - The pets Y coordinate</li>
      *     <li>{petZ} - The pets Z coordinate</li>
+     *     <li>{petBlockX} - The pets X block coordinate</li>
+     *     <li>{petBlockY} - The pets Y block coordinate</li>
+     *     <li>{petBlockZ} - The pets Z block coordinate</li>
      *     <li>{ownerX} - The pet owners X coordinate</li>
      *     <li>{ownerY} - The pet owners Y coordinate</li>
      *     <li>{ownerZ} - The pet owners Z coordinate</li>
+     *     <li>{ownerBlockX} - The pet owners X block coordinate</li>
+     *     <li>{ownerBlockY} - The pet owners Y block coordinate</li>
+     *     <li>{ownerBlockZ} - The pet owners Z block coordinate</li>
      *     <li>{ownerName} - The pet owners name</li>
      *     <li>{petName} - The pets current name</li>
      *     <li>{petType} - The type of pet</li>
@@ -94,16 +101,28 @@ public class PetUtility implements IPetUtilities {
 
         if (petLoc != null) text = text.replace("{petX}", String.valueOf(petLoc.getX()))
                 .replace("{petY}", String.valueOf(petLoc.getY()))
-                .replace("{petZ}", String.valueOf(petLoc.getZ()));
+                .replace("{petZ}", String.valueOf(petLoc.getZ()))
+                .replace("{petBlockX}", String.valueOf(petLoc.getBlockX()))
+                .replace("{petBlockY}", String.valueOf(petLoc.getBlockY()))
+                .replace("{petBlockZ}", String.valueOf(petLoc.getBlockZ()));
 
         if (ownerLoc != null) text = text.replace("{ownerX}", String.valueOf(ownerLoc.getX()))
                 .replace("{ownerY}", String.valueOf(ownerLoc.getY()))
-                .replace("{ownerZ}", String.valueOf(ownerLoc.getZ()));
+                .replace("{ownerZ}", String.valueOf(ownerLoc.getZ()))
+                .replace("{ownerBlockX}", String.valueOf(ownerLoc.getBlockX()))
+                .replace("{ownerBlockY}", String.valueOf(ownerLoc.getBlockY()))
+                .replace("{ownerBlockZ}", String.valueOf(ownerLoc.getBlockZ()));
 
         return text.replace("{ownerName}", owner.getOwnerName())
                 .replace("{petType}", petType)
                 .replace("{petUUID}", petUuid)
                 .replace("{petName}", petName);
+    }
+
+    @Override
+    public String handlePlaceholderAPI(Player player, String text) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return text;
+        return simplepets.brainsynder.hooks.PlaceholderAPIHook.setPlaceholders(player, text);
     }
 
     @Override

@@ -54,6 +54,7 @@ import java.lang.reflect.Method;
 import java.util.*;
 import java.util.function.Function;
 
+import static simplepets.brainsynder.api.pet.PetDataRegistry.SILENT;
 import static simplepets.brainsynder.api.pet.PetDataRegistry.VISIBLE;
 
 public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStandPet {
@@ -147,6 +148,17 @@ public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStand
     }
 
     @Override
+    public boolean isPetSilent() {
+        return pet.isPetSilent();
+    }
+
+    @Override
+    public void setPetSilent(boolean silent) {
+        pet.setPetSilent(silent);
+        setSilent(silent);
+    }
+
+    @Override
     public void setGlowColor(ChatColor glowColor) {
         if (this.glowColor == glowColor) return; // No need for redundant setting
 
@@ -226,13 +238,6 @@ public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStand
         } else {
             if (isGlowing) glowHandler(getPetUser().getPlayer(), false);
         }
-
-        // Updates The Pets Name
-        String name = pet.getEntity().getCustomName();
-        if (name == null) return;
-        if (name.isEmpty()) return;
-        if (name.equals(getEntity().getCustomName())) return;
-        getEntity().setCustomName(name);
     }
 
     private void glowHandler(Player player, boolean glow) {
@@ -329,6 +334,7 @@ public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStand
         if (object.hasKey("clone")) setOwner(object.getBoolean("clone"));
         if (object.hasKey("invisible")) setPetVisible(!object.getBoolean("invisible"));
         if (object.hasKey(VISIBLE.namespace())) setPetVisible(object.getBoolean(VISIBLE.namespace()));
+        if (object.hasKey(SILENT.namespace())) setSilent(object.getBoolean(SILENT.namespace()));
         if (object.hasKey("items")) {
             StorageTagCompound items = object.getCompoundTag("items");
             if (items.hasKey("head")) setHeadItem(parseString(items.getTag("head")));
@@ -678,6 +684,11 @@ public class EntityArmorStandPet extends ArmorStand implements IEntityArmorStand
     @Override
     public void setBurning(boolean var) {
         getBukkitEntity().setVisualFire(var);
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        return false;
     }
 
     protected boolean damageEntity0(DamageSource damagesource, float f) {

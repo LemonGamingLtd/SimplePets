@@ -22,6 +22,7 @@ import simplepets.brainsynder.api.plugin.SimplePets;
 import simplepets.brainsynder.api.plugin.config.ConfigOption;
 import simplepets.brainsynder.api.user.PetUser;
 import simplepets.brainsynder.nms.EntitySelector;
+import simplepets.brainsynder.nms.entity.PetDisplayName;
 import simplepets.brainsynder.nms.entity.list.EntityArmorStandPet;
 import simplepets.brainsynder.nms.entity.list.EntityShulkerPet;
 import simplepets.brainsynder.nms.entity.list.EntityZombiePet;
@@ -170,6 +171,12 @@ public class EntityControllerPet extends EntityZombiePet implements IEntityContr
     }
 
     public void updateName(net.minecraft.world.entity.Entity entity) {
+        if (PetDisplayName.isEnabled()) {
+            if (entity.isCustomNameVisible()) entity.setCustomNameVisible(false);
+            if (entity.hasCustomName()) entity.setCustomName(null);
+            return;
+        }
+
         if (!entity.isCustomNameVisible()) entity.setCustomNameVisible(true);
         if (hasCustomName() && (!getCustomName().equals(entity.getCustomName()))) entity.setCustomName(getCustomName());
     }
@@ -218,7 +225,10 @@ public class EntityControllerPet extends EntityZombiePet implements IEntityContr
             Location loc;
             if (this.displayRider != null) {
                 if (getPetType() == PetType.SHULKER) {
-                    loc = this.getBukkitEntity().getLocation().clone().subtract(0, 0.735, 0);
+                    net.minecraft.world.entity.Entity rider = VersionHelper.getEntityHandle(this.displayRider);
+                    double riderOffset = displayEntity.getPassengerRidingPosition(rider).y - displayEntity.getY() - rider.getVehicleAttachmentPoint(displayEntity).y;
+
+                    loc = this.getBukkitEntity().getLocation().clone().subtract(0, riderOffset, 0);
                 } else {
                     loc = this.getBukkitEntity().getLocation().clone();
                 }
